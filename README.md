@@ -151,7 +151,7 @@ Full architecture documentation: **[ARCHITECTURE.md](ARCHITECTURE.md)**
 
 ## Core Patterns
 
-Thirteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
+Fourteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
 
 | Pattern | What It Solves |
 |---------|----------------|
@@ -168,6 +168,7 @@ Thirteen architectural patterns form the foundation of the framework. Each has i
 | **[Generated Registry](docs/patterns/generated-registry.md)** | Fleet inventory generated from primary sources, never hand-written — spec-vs-runtime drift surfaces in hours, plus out-of-band deadman liveness |
 | **[Fleet Evolution](docs/patterns/fleet-evolution.md)** | Weekly maturity assessment + bounded upgrade cycles with experiment tracking |
 | **[Visual Cards](docs/patterns/visual-cards.md)** | Dynamic PNG cards embedded in Slack output for at-a-glance dense information |
+| **[Cross-Surface Reconciliation](docs/patterns/cross-surface-reconciliation.md)** | Counts replicated outside the repo — descriptions, sibling READMEs, profile pages — registered and reconciled on a cycle, because in-repo CI cannot reach them |
 
 ---
 

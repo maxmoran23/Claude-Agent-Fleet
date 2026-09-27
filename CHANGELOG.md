@@ -10,6 +10,14 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 Framework continues to evolve. See commit history for in-progress changes.
 
+### Added
+
+- `docs/patterns/cross-surface-reconciliation.md` — fourteenth core pattern. Generated inventory solves drift *inside* a repository, where CI can regenerate a count and fail the build on any claim that disagrees. It does nothing for the copies of that count living on surfaces the validator cannot reach: the repository description field, a sibling repository's README, a profile page. Those replicas are registered explicitly and reconciled against the generated source on a maintenance cycle. Documents two measured failures — three external surfaces holding three *different* wrong counts (13 / 14 / 15) against a disk value of 18, and a reconciler that compared against five-week-stale working copies, reported drift that did not exist, and authored duplicate commits that upstream correctly rejected as non-fast-forward. Hence the rule that fetching precedes comparison, and that a non-fast-forward rejection is evidence of a stale local picture rather than an obstacle to force past.
+
+### Changed
+
+- `README.md` — Core Patterns table extended from thirteen to fourteen.
+
 ---
 
 ## [1.6.0] — 2026-07-09
