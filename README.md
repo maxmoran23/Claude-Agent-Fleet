@@ -151,7 +151,7 @@ Full architecture documentation: **[ARCHITECTURE.md](ARCHITECTURE.md)**
 
 ## Core Patterns
 
-Fourteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
+Fifteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
 
 | Pattern | What It Solves |
 |---------|----------------|
@@ -169,6 +169,7 @@ Fourteen architectural patterns form the foundation of the framework. Each has i
 | **[Fleet Evolution](docs/patterns/fleet-evolution.md)** | Weekly maturity assessment + bounded upgrade cycles with experiment tracking |
 | **[Visual Cards](docs/patterns/visual-cards.md)** | Dynamic PNG cards embedded in Slack output for at-a-glance dense information |
 | **[Cross-Surface Reconciliation](docs/patterns/cross-surface-reconciliation.md)** | Counts replicated outside the repo — descriptions, sibling READMEs, profile pages — registered and reconciled on a cycle, because in-repo CI cannot reach them |
+| **[Predicate Authority](docs/patterns/predicate-authority.md)** | A decision production code computes has one authoritative evaluator — monitors and gates read the computed answer instead of reconstructing it from a subset of its inputs |
 
 ---
 
