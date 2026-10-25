@@ -151,7 +151,7 @@ Full architecture documentation: **[ARCHITECTURE.md](ARCHITECTURE.md)**
 
 ## Core Patterns
 
-Fifteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
+Sixteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
 
 | Pattern | What It Solves |
 |---------|----------------|
@@ -170,6 +170,7 @@ Fifteen architectural patterns form the foundation of the framework. Each has it
 | **[Visual Cards](docs/patterns/visual-cards.md)** | Dynamic PNG cards embedded in Slack output for at-a-glance dense information |
 | **[Cross-Surface Reconciliation](docs/patterns/cross-surface-reconciliation.md)** | Counts replicated outside the repo — descriptions, sibling READMEs, profile pages — registered and reconciled on a cycle, because in-repo CI cannot reach them |
 | **[Predicate Authority](docs/patterns/predicate-authority.md)** | A decision production code computes has one authoritative evaluator — monitors and gates read the computed answer instead of reconstructing it from a subset of its inputs |
+| **[Admission Gate](docs/patterns/admission-gate.md)** | Every scheduled run asks one gate (host, cadence, budget against the real usage meter) before doing work — throttles live in editable files, and the gate reports what it refused because over-shedding is silent |
 
 ---
 
@@ -391,7 +392,7 @@ Claude-Agent-Fleet/
 │   └── case-qa-reviewer/                 # Compliance operations
 │
 ├── docs/
-│   ├── patterns/                         # 13 deep-dive pattern docs
+│   ├── patterns/                         # 16 deep-dive pattern docs
 │   ├── case-studies/                     # 4 end-to-end case studies
 │   └── examples/                         # Structural references
 │

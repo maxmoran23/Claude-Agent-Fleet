@@ -147,6 +147,7 @@ The `weekly_budget_target` is operator-configured based on the deployment's toke
 
 ## Related Patterns
 
+- [Admission Gate](admission-gate.md) — the run-time enforcement point for this policy, for executors that refuse schedule edits from unattended agents
 - [Self-Repair](self-repair.md) — the watchdog role in detecting configuration drift
 - [Quality Self-Rating](quality-self-rating.md) — score tracking that the watchdog uses for health monitoring
 - [State Management](state-management.md) — where throttle state is persisted

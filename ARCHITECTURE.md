@@ -49,6 +49,9 @@ The architectural patterns that implement these principles are documented indivi
 - **[Generated Registry](docs/patterns/generated-registry.md)** — generated inventory, drift detection, deadman liveness
 - **[Fleet Evolution](docs/patterns/fleet-evolution.md)** — maturity framework and bounded upgrade cycles
 - **[Visual Cards](docs/patterns/visual-cards.md)** — inline PNG dashboard cards
+- **[Cross-Surface Reconciliation](docs/patterns/cross-surface-reconciliation.md)** — replicated counts outside the repo, registered and reconciled
+- **[Predicate Authority](docs/patterns/predicate-authority.md)** — one authoritative evaluator per production decision
+- **[Admission Gate](docs/patterns/admission-gate.md)** — run-time host, cadence and budget gate with a measured refusal count
 
 And the schemas that define the framework's data contracts:
 

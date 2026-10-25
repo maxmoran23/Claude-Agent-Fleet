@@ -12,9 +12,21 @@ Framework continues to evolve. See commit history for in-progress changes.
 
 ### Added
 
-- `docs/patterns/cross-surface-reconciliation.md` — fourteenth core pattern. Generated inventory solves drift *inside* a repository, where CI can regenerate a count and fail the build on any claim that disagrees. It does nothing for the copies of that count living on surfaces the validator cannot reach: the repository description field, a sibling repository's README, a profile page. Those replicas are registered explicitly and reconciled against the generated source on a maintenance cycle. Documents two measured failures — three external surfaces holding three *different* wrong counts (13 / 14 / 15) against a disk value of 18, and a reconciler that compared against five-week-stale working copies, reported drift that did not exist, and authored duplicate commits that upstream correctly rejected as non-fast-forward. Hence the rule that fetching precedes comparison, and that a non-fast-forward rejection is evidence of a stale local picture rather than an obstacle to force past.
+- `docs/patterns/admission-gate.md` — sixteenth core pattern. Every scheduled run's first instruction is one gate call that prints `RUN` or `SKIP <reason>`, checking host (fail closed), cadence file and budget (both fail open) in that order. Moves throttling from schedule mutation to run time after three production failures in one month: an executor that refused all eleven schedule edits from an unattended watchdog; a run-count budget that looked healthy while the provider's all-lanes usage limit tripped and refused 50 sessions; and two hosts sharing a synced folder that both fired the same routines into one database. Budget is a projected end-of-week ratio against the measured meter. Documents the inverse failure the pattern must watch for — silent over-shedding from stale per-level plans, which kept 30 of 67 routines dark for two weeks while one week closed at 12% of the limit with the gate at its most restrictive level — and the rule that follows: a governor that can refuse work must report how much it refused.
+- `docs/patterns/predicate-authority.md` — fifteenth core pattern (shipped 2026-10-04; changelog entry backfilled). A decision production code computes has one authoritative evaluator; monitors and gates read the computed answer instead of re-deriving it from a subset of its inputs.
+- `tests/test_docs.py` — README pattern-count gate (prose numeral, Core Patterns table links, disk). Extended in this release to the two replicas it previously missed: the `ARCHITECTURE.md` deep-dive list, which had silently fallen two patterns behind, and the repository-layout tree comment, which still read "13 deep-dive pattern docs" against 15 on disk.
 
 ### Changed
+
+- `README.md` — Core Patterns table extended from fifteen to sixteen; repository-layout tree comment corrected to the disk count.
+- `ARCHITECTURE.md` — pattern deep-dive list brought level with disk (Cross-Surface Reconciliation, Predicate Authority, Admission Gate).
+- `docs/patterns/jit-budget-management.md` — links Admission Gate as the run-time enforcement point for its shedding policy.
+
+### Added (earlier in this cycle)
+
+- `docs/patterns/cross-surface-reconciliation.md` — fourteenth core pattern. Generated inventory solves drift *inside* a repository, where CI can regenerate a count and fail the build on any claim that disagrees. It does nothing for the copies of that count living on surfaces the validator cannot reach: the repository description field, a sibling repository's README, a profile page. Those replicas are registered explicitly and reconciled against the generated source on a maintenance cycle. Documents two measured failures — three external surfaces holding three *different* wrong counts (13 / 14 / 15) against a disk value of 18, and a reconciler that compared against five-week-stale working copies, reported drift that did not exist, and authored duplicate commits that upstream correctly rejected as non-fast-forward. Hence the rule that fetching precedes comparison, and that a non-fast-forward rejection is evidence of a stale local picture rather than an obstacle to force past.
+
+### Changed (earlier in this cycle)
 
 - `README.md` — Core Patterns table extended from thirteen to fourteen.
 

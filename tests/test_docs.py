@@ -9,6 +9,8 @@ describes.
 
 Rules enforced:
 - Every docs/patterns/*.md is linked from the README's Core Patterns table
+- Every docs/patterns/*.md is linked from ARCHITECTURE.md's deep-dive list
+- The README repository-layout tree comment states the disk count
 - Every table link resolves to a file that exists
 - The prose numeral agrees with the file count on disk
 - Each pattern doc has an H1 and a one-line descriptor beneath it
@@ -22,6 +24,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PATTERNS_DIR = REPO_ROOT / "docs" / "patterns"
 README = REPO_ROOT / "README.md"
+ARCHITECTURE = REPO_ROOT / "ARCHITECTURE.md"
 
 NUMERALS = {
     "Ten": 10, "Eleven": 11, "Twelve": 12, "Thirteen": 13, "Fourteen": 14,
@@ -34,8 +37,12 @@ def _pattern_files() -> set[str]:
     return {p.name for p in PATTERNS_DIR.glob("*.md") if p.name != "README.md"}
 
 
+def _links(path: Path) -> set[str]:
+    return set(re.findall(r"docs/patterns/([a-z0-9-]+\.md)", path.read_text(encoding="utf-8")))
+
+
 def _readme_links() -> set[str]:
-    return set(re.findall(r"docs/patterns/([a-z0-9-]+\.md)", README.read_text(encoding="utf-8")))
+    return _links(README)
 
 
 def test_patterns_dir_is_populated():
@@ -61,6 +68,19 @@ def test_prose_numeral_matches_disk():
     assert NUMERALS[word] == len(_pattern_files()), (
         f"README prose claims {word} ({NUMERALS[word]}) patterns, "
         f"disk holds {len(_pattern_files())}"
+    )
+
+
+def test_every_pattern_doc_is_linked_from_architecture():
+    unlinked = _pattern_files() - _links(ARCHITECTURE)
+    assert not unlinked, f"pattern docs on disk but absent from ARCHITECTURE.md: {sorted(unlinked)}"
+
+
+def test_layout_tree_count_matches_disk():
+    match = re.search(r"#\s+(\d+) deep-dive pattern docs", README.read_text(encoding="utf-8"))
+    assert match, "README layout tree is missing the 'N deep-dive pattern docs' comment"
+    assert int(match.group(1)) == len(_pattern_files()), (
+        f"README layout tree claims {match.group(1)} pattern docs, disk holds {len(_pattern_files())}"
     )
 
 
