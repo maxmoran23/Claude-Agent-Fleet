@@ -159,3 +159,4 @@ The auto-repair agent catches miscalibration cases and flags them for operator r
 - [Fallback Chains](fallback-chains.md) — fallback usage directly feeds the quality score
 - [Self-Repair](self-repair.md) — quality drift detection triggers repair
 - [State Management](state-management.md) — where the score is persisted
+- [Calibration Board](calibration-board.md) — checks forecasting agents against outcomes, which a self-rating cannot

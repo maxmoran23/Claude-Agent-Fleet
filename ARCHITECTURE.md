@@ -52,6 +52,7 @@ The architectural patterns that implement these principles are documented indivi
 - **[Cross-Surface Reconciliation](docs/patterns/cross-surface-reconciliation.md)** — replicated counts outside the repo, registered and reconciled
 - **[Predicate Authority](docs/patterns/predicate-authority.md)** — one authoritative evaluator per production decision
 - **[Admission Gate](docs/patterns/admission-gate.md)** — run-time host, cadence and budget gate with a measured refusal count
+- **[Calibration Board](docs/patterns/calibration-board.md)** — per-agent Brier, overconfidence and overdue counts over the prediction ledger
 
 And the schemas that define the framework's data contracts:
 

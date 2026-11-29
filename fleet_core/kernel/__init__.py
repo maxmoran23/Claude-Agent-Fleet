@@ -10,6 +10,8 @@ working code, not just prose:
                      (docs/patterns/idempotency-outbox.md)
 - ``eval_runner`` -- weighted structural scoring of published output
                      (docs/patterns/evaluation-harness.md)
+- ``calibration`` -- per-agent Brier / overconfidence board over predictions
+                     (docs/patterns/calibration-board.md)
 
 The production fleet ships these as CLI helpers (prompt-driven agents invoke
 shell commands more reliably than they import modules); this package is the
@@ -17,6 +19,7 @@ library variant noted in the agent-kernel pattern, suited to agents that share
 a Python runtime.
 """
 
+from .calibration import board_from_db, build_board, normalize_confidence
 from .eval_runner import (
     BRIEFING_RUBRIC,
     MARKET_BRIEF_RUBRIC,
@@ -37,6 +40,8 @@ __all__ = [
     "KERNEL_VERSION",
     "MARKET_BRIEF_RUBRIC",
     "REGULATORY_BRIEF_RUBRIC",
+    "board_from_db",
+    "build_board",
     "claim",
     "confirm",
     "count_between",
@@ -45,6 +50,7 @@ __all__ = [
     "max_length",
     "min_count",
     "min_length",
+    "normalize_confidence",
     "persist_state",
     "regex_absent",
     "regex_present",

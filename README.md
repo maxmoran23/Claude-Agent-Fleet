@@ -151,7 +151,7 @@ Full architecture documentation: **[ARCHITECTURE.md](ARCHITECTURE.md)**
 
 ## Core Patterns
 
-Sixteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
+Seventeen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
 
 | Pattern | What It Solves |
 |---------|----------------|
@@ -171,6 +171,7 @@ Sixteen architectural patterns form the foundation of the framework. Each has it
 | **[Cross-Surface Reconciliation](docs/patterns/cross-surface-reconciliation.md)** | Counts replicated outside the repo — descriptions, sibling READMEs, profile pages — registered and reconciled on a cycle, because in-repo CI cannot reach them |
 | **[Predicate Authority](docs/patterns/predicate-authority.md)** | A decision production code computes has one authoritative evaluator — monitors and gates read the computed answer instead of reconstructing it from a subset of its inputs |
 | **[Admission Gate](docs/patterns/admission-gate.md)** | Every scheduled run asks one gate (host, cadence, budget against the real usage meter) before doing work — throttles live in editable files, and the gate reports what it refused because over-shedding is silent |
+| **[Calibration Board](docs/patterns/calibration-board.md)** | Dated, probability-tagged predictions scored per agent (Brier, overconfidence gap, overdue count) — read-only over the ledger, never blending scoring conventions, ranked only above a sample floor |
 
 ---
 
@@ -336,7 +337,8 @@ Claude-Agent-Fleet/
 │   └── kernel/                           # Reference implementations of the kernel patterns
 │       ├── state.py                      # Step 0/7 — atomic state load/persist, corruption quarantine
 │       ├── outbox.py                     # Idempotency outbox — claim/confirm/fail protocol
-│       └── eval_runner.py                # Evaluation harness — 0-100 rubric scoring
+│       ├── eval_runner.py                # Evaluation harness — 0-100 rubric scoring
+│       └── calibration.py                # Calibration board — per-agent Brier / overconfidence
 │
 ├── agents/                               # Runnable Python reference agents
 │   ├── research_digest/                  # Daily AI/ML research synthesis
@@ -392,7 +394,7 @@ Claude-Agent-Fleet/
 │   └── case-qa-reviewer/                 # Compliance operations
 │
 ├── docs/
-│   ├── patterns/                         # 16 deep-dive pattern docs
+│   ├── patterns/                         # 17 deep-dive pattern docs
 │   ├── case-studies/                     # 4 end-to-end case studies
 │   └── examples/                         # Structural references
 │
