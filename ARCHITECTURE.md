@@ -53,6 +53,7 @@ The architectural patterns that implement these principles are documented indivi
 - **[Predicate Authority](docs/patterns/predicate-authority.md)** — one authoritative evaluator per production decision
 - **[Admission Gate](docs/patterns/admission-gate.md)** — run-time host, cadence and budget gate with a measured refusal count
 - **[Calibration Board](docs/patterns/calibration-board.md)** — per-agent Brier, overconfidence and overdue counts over the prediction ledger
+- **[Caveat Carry-Through](docs/patterns/caveat-carry.md)** — headline numbers keep the INFERENCE / PARTIAL / SIMULATED marks their own detail layer attaches
 
 And the schemas that define the framework's data contracts:
 

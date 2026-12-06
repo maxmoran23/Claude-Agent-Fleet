@@ -12,6 +12,8 @@ working code, not just prose:
                      (docs/patterns/evaluation-harness.md)
 - ``calibration`` -- per-agent Brier / overconfidence board over predictions
                      (docs/patterns/calibration-board.md)
+- ``caveat_carry`` -- lead-vs-detail check that caveated numbers keep their mark
+                     (docs/patterns/caveat-carry.md)
 
 The production fleet ships these as CLI helpers (prompt-driven agents invoke
 shell commands more reliably than they import modules); this package is the
@@ -20,6 +22,7 @@ a Python runtime.
 """
 
 from .calibration import board_from_db, build_board, normalize_confidence
+from .caveat_carry import check_carry, claim_numbers
 from .eval_runner import (
     BRIEFING_RUBRIC,
     MARKET_BRIEF_RUBRIC,
@@ -42,7 +45,9 @@ __all__ = [
     "REGULATORY_BRIEF_RUBRIC",
     "board_from_db",
     "build_board",
+    "check_carry",
     "claim",
+    "claim_numbers",
     "confirm",
     "count_between",
     "fail",

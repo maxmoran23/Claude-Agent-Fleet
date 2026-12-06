@@ -151,7 +151,7 @@ Full architecture documentation: **[ARCHITECTURE.md](ARCHITECTURE.md)**
 
 ## Core Patterns
 
-Seventeen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
+Eighteen architectural patterns form the foundation of the framework. Each has its own deep-dive documentation:
 
 | Pattern | What It Solves |
 |---------|----------------|
@@ -172,6 +172,7 @@ Seventeen architectural patterns form the foundation of the framework. Each has 
 | **[Predicate Authority](docs/patterns/predicate-authority.md)** | A decision production code computes has one authoritative evaluator — monitors and gates read the computed answer instead of reconstructing it from a subset of its inputs |
 | **[Admission Gate](docs/patterns/admission-gate.md)** | Every scheduled run asks one gate (host, cadence, budget against the real usage meter) before doing work — throttles live in editable files, and the gate reports what it refused because over-shedding is silent |
 | **[Calibration Board](docs/patterns/calibration-board.md)** | Dated, probability-tagged predictions scored per agent (Brier, overconfidence gap, overdue count) — read-only over the ledger, never blending scoring conventions, ranked only above a sample floor |
+| **[Caveat Carry-Through](docs/patterns/caveat-carry.md)** | A number the detail layer marks INFERENCE / PARTIAL / SIMULATED keeps that mark in the headline — checked deterministically before posting, because downstream agents quote the headline, not the thread |
 
 ---
 
@@ -338,7 +339,8 @@ Claude-Agent-Fleet/
 │       ├── state.py                      # Step 0/7 — atomic state load/persist, corruption quarantine
 │       ├── outbox.py                     # Idempotency outbox — claim/confirm/fail protocol
 │       ├── eval_runner.py                # Evaluation harness — 0-100 rubric scoring
-│       └── calibration.py                # Calibration board — per-agent Brier / overconfidence
+│       ├── calibration.py                # Calibration board — per-agent Brier / overconfidence
+│       └── caveat_carry.py               # Caveat carry-through — lead keeps the detail's caveats
 │
 ├── agents/                               # Runnable Python reference agents
 │   ├── research_digest/                  # Daily AI/ML research synthesis
@@ -394,7 +396,7 @@ Claude-Agent-Fleet/
 │   └── case-qa-reviewer/                 # Compliance operations
 │
 ├── docs/
-│   ├── patterns/                         # 17 deep-dive pattern docs
+│   ├── patterns/                         # 18 deep-dive pattern docs
 │   ├── case-studies/                     # 4 end-to-end case studies
 │   └── examples/                         # Structural references
 │

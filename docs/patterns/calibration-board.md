@@ -118,6 +118,7 @@ for name in board["ranking_by_brier"]:
 - [Predicate Authority](predicate-authority.md) — why the board never infers an outcome itself
 - [Fleet Evolution](fleet-evolution.md) — Brier and overconfidence trends are upgrade evidence for forecasting agents
 - [State Management](state-management.md) — the data layer hosting `predictions`
+- [Caveat Carry-Through](caveat-carry.md) — keeps a forecast's stated uncertainty attached to it when the headline is written
 
 ---
 

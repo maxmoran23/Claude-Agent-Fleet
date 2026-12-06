@@ -179,6 +179,7 @@ An LLM judge can assess what regexes cannot — coherence, insight, correctness 
 - [Self-Repair](self-repair.md) — score-drift escalation path
 - [State Management](state-management.md) — the data layer hosting `eval_scores`
 - [Calibration Board](calibration-board.md) — the outcome-side counterpart: scores forecasts against what happened, not artifacts against a rubric
+- [Caveat Carry-Through](caveat-carry.md) — a structural check rubrics miss: whether the headline kept the detail layer's caveats
 
 ---
 
